@@ -1,0 +1,124 @@
+# Zero-Friction Developer
+
+HackCulture x Logitech. Bengaluru. SplitBill.
+
+A two-hour workshop on repairing a real service with VS Code, Cursor, or Claude Code. The deck in the room is [index.html](index.html). Arrow keys move the slides.
+
+---
+
+## Bring this
+
+- A laptop
+- Git
+- Python 3.11 or newer
+- One of: VS Code with Copilot, Cursor, or Claude Code
+- A GitHub account, and `gh auth login` on that account
+
+You do not bring an MX Keypad. You do not need a Logitech account.
+
+---
+
+## Fork, then clone your fork
+
+The starter is public: `akhilmadhumenon/splitbill-messy`.
+
+```bash
+gh repo fork akhilmadhumenon/splitbill-messy --clone
+cd splitbill-messy
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Install this at home. The room network is a bad time to discover pip.
+
+---
+
+## The service is lying about chai
+
+Friday dinner. Asha paid ₹1.00 for Dev, Rhea, and Asha, in that order.
+
+Dev is first, so Dev owes ₹0.34. Rhea owes ₹0.33.
+
+```bash
+python -m app.demo
+```
+
+The starter does not say that. `pytest` still passes. Those tests are shallow. The score you compete on is a private contract.
+
+---
+
+## The rule you are restoring
+
+Money is integer paise. `"1.00"` is 100 paise.
+
+Split the paise evenly. Each leftover paise goes to the next earlier name in the expense.
+
+Routes stay thin. A missing group is 404. A bad amount is 400 or 422, never 500. `O'Brien` is a valid name.
+
+The full contract is [SPEC.md](../SPEC.md).
+
+---
+
+## Pick one IDE
+
+Use the one you already have open.
+
+- VS Code, with Copilot
+- Cursor
+- Claude Code
+
+You will not install all three. The instructor will show the same repair in each.
+
+---
+
+## The keypad is the instructor's
+
+Every demo has two paths.
+
+The instructor fires one MX Keypad key. You use the command palette, a prompt file, or the terminal.
+
+Same action. The keypad is there so you can see how little friction the physical key removes. Your score does not depend on owning one.
+
+---
+
+## How a score is made
+
+Out of 100.
+
+- Hidden tests, 40. They check the contract, not the starter tests.
+- Coverage, 15.
+- Ruff, 20. The checker uses a stricter config than the starter.
+- Complexity, 25. Long functions cost points.
+
+The checker clones your public fork. It does not run a workflow from your branch.
+
+---
+
+## Send the fork URL
+
+Push your fork.
+
+On the starter repository, open an issue and choose **Score my fork**. Paste the fork URL and the city (`blr`).
+
+You never get the reference solution. You get a score.
+
+---
+
+## When we say pull, pull
+
+During the workshop the starter gains a small contract change. You fetch the upstream repository and merge it.
+
+Your fork stays yours. You do not get anyone else's fork.
+
+---
+
+## You are in
+
+Clone the fork tonight if you can.
+
+Run `python -m app.demo`.
+
+Read SPEC.md once.
+
+Bring the laptop.

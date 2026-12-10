@@ -1,0 +1,23 @@
+name: Score my fork
+description: Send your public fork to the SplitBill checker.
+title: "Score my fork"
+labels: [score]
+body:
+  - type: input
+    id: fork
+    attributes:
+      label: Fork URL
+      description: The https://github.com link of your public fork.
+      placeholder: https://github.com/your-name/splitbill-messy
+    validations:
+      required: true
+  - type: dropdown
+    id: city
+    attributes:
+      label: City
+      description: The city you are attending.
+      options:
+        - blr
+        - other
+    validations:
+      required: true

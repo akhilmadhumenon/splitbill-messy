@@ -1,0 +1,31 @@
+# SplitBill
+
+A small service that tells a group who pays whom after dinner. This starter runs. The settlement is wrong.
+
+You are going to repair it with VS Code, Cursor, or Claude Code. You do not need a Logitech account or an MX Keypad. The instructor uses a keypad. You use the keyboard.
+
+## Before you start
+
+- Python 3.11 or newer
+- Git
+- A GitHub account, signed in with `gh auth login`
+
+Fork this repository, then clone **your fork**. Do not clone this repository and push somewhere else. The checker scores the fork you submit.
+
+```bash
+gh repo fork akhilmadhumenon/splitbill-messy --clone
+cd splitbill-messy
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m app.demo
+pytest
+```
+
+`python -m app.demo` prints the chai settlement. Dev is listed first, so Dev should owe ₹0.34. The starter gets this wrong. `pytest` only covers the shallow starter tests. The workshop score uses a private contract you cannot see. The rules you can see are in [SPEC.md](SPEC.md).
+
+## Submit
+
+Push your fork. Then open an issue on **this** repository and choose **Score my fork**. Paste your fork URL and your city. The checker runs elsewhere. It clones your public fork and runs the contract, Ruff, and a complexity check. It does not run a workflow file from your fork.
+
+The onboarding deck is in [onboarding/deck.md](onboarding/deck.md) and [onboarding/index.html](onboarding/index.html). Open the HTML file in a browser. Arrow keys move between slides.

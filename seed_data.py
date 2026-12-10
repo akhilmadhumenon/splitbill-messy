@@ -26,8 +26,8 @@ def load(client: TestClient) -> int:
         f"/groups/{group_id}/expenses",
         json={
             "payer": "Asha",
-            "amount": "1.00",
-            "description": "chai",
+            "amount": "100.00",
+            "description": "dinner",
             "participants": ["Dev", "Rhea", "Asha"],
         },
     )

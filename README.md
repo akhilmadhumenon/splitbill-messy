@@ -22,7 +22,7 @@ python -m app.demo
 pytest
 ```
 
-`python -m app.demo` prints the chai settlement. Dev is listed first, so Dev should owe ₹0.34. The starter gets this wrong. `pytest` only covers the shallow starter tests. The workshop score uses a private contract you cannot see. The rules you can see are in [SPEC.md](SPEC.md).
+`python -m app.demo` prints the dinner settlement. Dev is listed first, so Dev should owe ₹33.34. The starter gets this wrong. `pytest` only covers the shallow starter tests. The workshop score uses a private contract you cannot see. The rules you can see are in [SPEC.md](SPEC.md).
 
 ## Submit
 

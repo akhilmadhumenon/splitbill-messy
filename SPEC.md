@@ -1,12 +1,12 @@
 # SplitBill
 
-A group records who paid. The settlement says who pays whom, to the paise.
+A group records who paid. The settlement says who pays whom, in rupees.
 
-Money is integer paise. `"1.00"` is 100 paise. Amounts in the API are strings with two decimal places.
+Amounts are rupee strings with two decimal places, such as `"100.00"`.
 
-An expense is split equally across its participants, in the order they are listed. Divide the paise evenly. Each leftover paise goes to the next earlier name, one paise each. The payer is owed the full amount, then owes their own share like everyone else.
+An expense is split equally across its participants, in the order they are listed. Divide the rupees evenly, down to ₹0.01. Each leftover ₹0.01 goes to the next earlier name. The payer is owed the full amount, then owes their own share like everyone else.
 
-Example. Asha pays `"1.00"` for Dev, Rhea, and Asha, in that order. The shares are 34, 33, and 33 paise. Dev pays Asha `0.34`. Rhea pays Asha `0.33`.
+Example. Asha pays `"100.00"` for Dev, Rhea, and Asha, in that order. Dev pays Asha `33.34`. Rhea pays Asha `33.33`.
 
 `POST /groups` with `name` and `participants` returns `201` and `{id, name, participants}`.
 

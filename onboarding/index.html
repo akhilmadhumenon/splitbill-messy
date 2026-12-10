@@ -176,15 +176,15 @@
     <section class="slide">
       <div class="slide-content">
         <p class="eyebrow">The bug</p>
-        <h2>Asha paid ₹1.00 for chai.</h2>
+        <h2>Asha paid ₹100 for dinner.</h2>
         <div class="two">
           <div class="card">
             <strong>The bill</strong>
-            <p>Dev, Rhea, Asha, in that order. Dev is first, so Dev owes ₹0.34. Rhea owes ₹0.33.</p>
+            <p>Dev, Rhea, Asha, in that order. Dev is first, so Dev owes ₹33.34. Rhea owes ₹33.33.</p>
           </div>
           <div class="card">
             <strong>The starter</strong>
-            <p>Run <span class="mono">python -m app.demo</span>. It will not say ₹0.34. The shallow tests still pass.</p>
+            <p>Run <span class="mono">python -m app.demo</span>. It will not say ₹33.34. The shallow tests still pass.</p>
           </div>
         </div>
       </div>
@@ -195,7 +195,7 @@
         <p class="eyebrow">The contract</p>
         <h2>Paise, not floats.</h2>
         <ul>
-          <li><span class="mark">—</span> <span class="mono">"1.00"</span> is 100 paise. Leftover paise go to the earlier names.</li>
+          <li><span class="mark">—</span> Amounts are rupees, such as <span class="mono">"100.00"</span>. Each leftover ₹0.01 goes to the earlier names.</li>
           <li><span class="mark">—</span> A missing group is 404. A bad amount is never a 500.</li>
           <li><span class="mark">—</span> <span class="mono">O'Brien</span> is a real name. Store it.</li>
         </ul>

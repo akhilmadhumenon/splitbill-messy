@@ -34,11 +34,11 @@ Install this at home. The room network is a bad time to discover pip.
 
 ---
 
-## The service is lying about chai
+## The service is lying about dinner
 
-Friday dinner. Asha paid ₹1.00 for Dev, Rhea, and Asha, in that order.
+Asha paid ₹100.00 for Dev, Rhea, and Asha, in that order.
 
-Dev is first, so Dev owes ₹0.34. Rhea owes ₹0.33.
+Dev is first, so Dev owes ₹33.34. Rhea owes ₹33.33.
 
 ```bash
 python -m app.demo
@@ -50,9 +50,9 @@ The starter does not say that. `pytest` still passes. Those tests are shallow. T
 
 ## The rule you are restoring
 
-Money is integer paise. `"1.00"` is 100 paise.
+Amounts are rupees, such as `"100.00"`.
 
-Split the paise evenly. Each leftover paise goes to the next earlier name in the expense.
+Split the rupees evenly, down to ₹0.01. Each leftover ₹0.01 goes to the next earlier name in the expense.
 
 Routes stay thin. A missing group is 404. A bad amount is 400 or 422, never 500. `O'Brien` is a valid name.
 

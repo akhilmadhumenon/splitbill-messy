@@ -20,13 +20,13 @@ def main() -> None:
         f"/groups/{group_id}/expenses",
         json={
             "payer": "Asha",
-            "amount": "1.00",
-            "description": "chai",
+            "amount": "100.00",
+            "description": "dinner",
             "participants": ["Dev", "Rhea", "Asha"],
         },
     )
     settlement = client.get(f"/groups/{group_id}/settlement").json()
-    print("Asha paid ₹1.00 for chai. Dev is listed first, so Dev should owe ₹0.34.")
+    print("Asha paid ₹100.00 for dinner. Dev is listed first, so Dev should owe ₹33.34.")
     for transfer in settlement["transfers"]:
         print(f"{transfer['from']} pays {transfer['to']} ₹{transfer['amount']}")
 

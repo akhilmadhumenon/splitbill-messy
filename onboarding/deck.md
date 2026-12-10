@@ -84,14 +84,13 @@ Same action. The keypad is there so you can see how little friction the physical
 
 ## How a score is made
 
-Out of 100.
+Out of 100. The starter is under 40. The repairs from this session clear 70. The rest is yours.
 
-- Hidden tests, 40. They check the contract, not the starter tests.
-- Coverage, 15.
-- Ruff, 20. The checker uses a stricter config than the starter.
-- Complexity, 25. Long functions cost points.
+- Contract, 30. Hidden checks. The starter fails most of them.
+- Shape, 25. Ruff and complexity. The starter's tangled functions score almost nothing.
+- Your tests, 45. Line coverage of `app/` from the tests you write. Coverage at or below 40% scores 0. 100% coverage takes the full 45.
 
-The checker clones your public fork. It does not run a workflow from your branch.
+The session gets the settlement right and covers the paths you were shown. The uncovered lines are the research. The checker clones your public fork. It does not run a workflow from your branch.
 
 ---
 

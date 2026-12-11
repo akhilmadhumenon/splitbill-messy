@@ -1,8 +1,14 @@
 name: Score my fork
-description: Send your public fork to the SplitBill checker.
+description: Use this only if the checker page is down.
 title: "Score my fork"
 labels: [score]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit on the checker when you can: https://baseline-production-3bfd36c9.up.railway.app
+
+        Paste your public fork link and your city there. The checker scores the default branch. The leaderboard ranks each person by their best score. Use this issue only if that page is down.
   - type: input
     id: fork
     attributes:

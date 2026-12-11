@@ -26,6 +26,10 @@ pytest
 
 ## Submit
 
-Push your fork. Then open an issue on **this** repository and choose **Score my fork**. Paste your fork URL and your city. The checker runs elsewhere. It clones your public fork and scores the hidden contract, the shape of `app/`, and the line coverage of the tests you wrote. The starter scores under 40. It does not run a workflow file from your fork.
+Push your fork. It has to be public. The checker scores the default branch.
+
+Open [the checker](https://baseline-production-3bfd36c9.up.railway.app). Paste your public fork link and your city (`blr`). The checker clones that fork and scores the hidden contract, the shape of `app/`, and the line coverage of the tests you wrote. You get the score and a few hints. The leaderboard ranks each person by their best score. The starter scores under 40. The checker does not show the reference solution, and it does not run a workflow file from your fork.
+
+If that page is down, open an issue on this repository and choose **Score my fork**. Paste the same link and city.
 
 The onboarding deck is in [onboarding/deck.md](onboarding/deck.md) and [onboarding/index.html](onboarding/index.html). Open the HTML file in a browser. Arrow keys move between slides.

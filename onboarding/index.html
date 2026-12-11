@@ -78,6 +78,7 @@
     }
     h2 { font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.03em; line-height: 1; }
     p, li { font-size: clamp(18px, 2vw, 26px); line-height: 1.35; color: #f6f3ec; }
+    a { color: var(--color-primary); }
     .muted { color: var(--color-muted); }
     ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     li::before { content: ""; }
@@ -241,8 +242,8 @@
       <div class="slide-content">
         <p class="eyebrow">Submit</p>
         <h2>Paste the fork URL.</h2>
-        <p>Push your fork. On the starter repo, open an issue and choose <strong>Score my fork</strong>.</p>
-        <p class="muted">The checker clones that public fork. It does not run a workflow from your branch, and it does not show you the reference solution.</p>
+        <p>Push your public fork. Open <a href="https://baseline-production-3bfd36c9.up.railway.app">the checker</a> and paste the fork link and the city <span class="mono">blr</span>.</p>
+        <p class="muted">The checker clones that fork and scores the default branch. The leaderboard keeps your best score. It does not run a workflow from your branch, and it does not show you the reference solution.</p>
       </div>
     </section>
 

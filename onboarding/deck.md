@@ -96,11 +96,13 @@ The session gets the settlement right and covers the paths you were shown. The u
 
 ## Send the fork URL
 
-Push your fork.
+Push your fork. It has to be public. The checker scores the default branch.
 
-On the starter repository, open an issue and choose **Score my fork**. Paste the fork URL and the city (`blr`).
+Open the checker: https://baseline-production-3bfd36c9.up.railway.app
 
-You never get the reference solution. You get a score.
+Paste your public fork link and the city (`blr`). The leaderboard ranks each person by their best score.
+
+You never get the reference solution. You get a score and a few hints.
 
 ---
 

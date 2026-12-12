@@ -1,3 +1,5 @@
+import math
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
@@ -11,22 +13,38 @@ from app.settlement_engine import settle
 router = APIRouter()
 
 
-def _check_expense(payload, members):
-    if not isinstance(payload, dict):
-        raise ValueError("body")
+def _is_whole_rupees(amount):
+    return math.isfinite(amount) and amount > 0 and amount == int(amount)
+
+
+def _check_payer(payload, members):
     payer = payload.get("payer")
     if not isinstance(payer, str) or not payer.strip():
         raise ValueError("payer")
     payer = payer.strip()
     if payer not in members:
         raise ValueError("payer")
-    raw_amount = payload.get("amount")
-    amount = to_float(raw_amount)
-    if amount <= 0:
+    return payer
+
+
+def _check_amount(payload):
+    try:
+        amount = to_float(payload.get("amount"))
+    except TypeError:
         raise ValueError("amount")
+    if not _is_whole_rupees(amount):
+        raise ValueError("amount")
+    return amount
+
+
+def _check_description(payload):
     description = payload.get("description") or ""
     if not isinstance(description, str):
         raise ValueError("description")
+    return description.strip()
+
+
+def _check_participants(payload, members):
     chosen = payload.get("participants")
     if chosen is None:
         chosen = list(members)
@@ -39,7 +57,16 @@ def _check_expense(payload, members):
         if person.strip() in cleaned:
             raise ValueError("duplicate")
         cleaned.append(person.strip())
-    return payer, f"{amount:.2f}", description.strip(), cleaned
+    return cleaned
+
+
+def _check_expense(payload, members):
+    if not isinstance(payload, dict):
+        raise ValueError("body")
+    payer = _check_payer(payload, members)
+    amount = _check_amount(payload)
+    description = _check_description(payload)
+    return payer, f"{amount:.2f}", description, _check_participants(payload, members)
 
 
 @router.post("/groups/{group_id}/expenses")

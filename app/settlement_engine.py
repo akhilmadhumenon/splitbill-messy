@@ -1,43 +1,39 @@
-from app.currency_utils import as_money, round_rupees
+from decimal import Decimal
+
+from app.currency_utils import round_rupees
+
+
+def split_shares(amount, participants):
+    """Whole rupees each. Each leftover rupee goes to the next earlier name."""
+    base, extra = divmod(int(amount), len(participants))
+    return {person: Decimal(base + (1 if index < extra else 0)) for index, person in enumerate(participants)}
 
 
 def balances_for(expenses, members):
-    balances = {member: 0.0 for member in members}
+    balances = {member: Decimal(0) for member in members}
     for expense in expenses:
-        amount = round_rupees(expense["amount"])
+        amount = Decimal(str(round_rupees(expense["amount"])))
         participants = expense["participants"] or list(members)
-        share = round(amount / len(participants), 2)
-        balances[expense["payer"]] = round(balances[expense["payer"]] + amount, 2)
-        for person in participants:
-            balances[person] = round(balances[person] - share, 2)
+        balances[expense["payer"]] += amount
+        for person, share in split_shares(amount, participants).items():
+            balances[person] -= share
     return balances
 
 
 def settle(expenses, members):
     balances = balances_for(expenses, members)
-    debtors = sorted(
-        ((round(-amount, 2), name) for name, amount in balances.items() if amount < -0.001)
-    )
-    creditors = sorted(
-        ((round(amount, 2), name) for name, amount in balances.items() if amount > 0.001)
-    )
+    debtors = [[name, -amount] for name, amount in balances.items() if amount < 0]
+    creditors = [[name, amount] for name, amount in balances.items() if amount > 0]
     transfers = []
     i = 0
     j = 0
     while i < len(debtors) and j < len(creditors):
-        owed, debtor = debtors[i]
-        due, creditor = creditors[j]
-        paid = round(min(owed, due), 2)
-        rendered = as_money(paid)
-        if not isinstance(rendered, str):
-            rendered = f"{rendered:.2f}"
-        transfers.append({"from": debtor, "to": creditor, "amount": rendered})
-        owed = round(owed - paid, 2)
-        due = round(due - paid, 2)
-        debtors[i] = (owed, debtor)
-        creditors[j] = (due, creditor)
-        if owed <= 0:
+        paid = min(debtors[i][1], creditors[j][1])
+        transfers.append({"from": debtors[i][0], "to": creditors[j][0], "amount": f"{paid:.2f}"})
+        debtors[i][1] -= paid
+        creditors[j][1] -= paid
+        if debtors[i][1] == 0:
             i += 1
-        if due <= 0:
+        if creditors[j][1] == 0:
             j += 1
     return transfers

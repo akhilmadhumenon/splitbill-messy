@@ -8,7 +8,8 @@ from app.main import create_app
 def test_stores_an_expense(tmp_path, monkeypatch):
     monkeypatch.setenv("SPLITBILL_DB", os.path.join(tmp_path, "test.db"))
     client = TestClient(create_app())
-    created = client.post("/groups", json={"name": "Trip", "participants": ["Asha", "Dev"]})
+    group = {"name": "Trip", "participants": ["Asha", "Dev"]}
+    created = client.post("/groups", json=group)
     group_id = created.json()["id"]
     response = client.post(
         f"/groups/{group_id}/expenses",

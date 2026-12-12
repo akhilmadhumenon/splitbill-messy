@@ -7,7 +7,11 @@ dependencies = [
   "fastapi==0.128.0",
   "uvicorn==0.40.0",
   "pydantic==2.12.5",
+  "httpx==0.28.1",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2", "pytest-cov"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -8,13 +8,7 @@ from app.models import group_payload
 router = APIRouter()
 
 
-def _require_name(payload):
-    if not isinstance(payload, dict):
-        raise ValueError("body")
-    name = payload.get("name")
-    if not isinstance(name, str) or not name.strip():
-        raise ValueError("name")
-    people = payload.get("participants")
+def _clean_people(people):
     if not isinstance(people, list) or len(people) == 0:
         raise ValueError("participants")
     cleaned = []
@@ -24,7 +18,16 @@ def _require_name(payload):
         if person.strip() in cleaned:
             raise ValueError("duplicate")
         cleaned.append(person.strip())
-    return name.strip(), cleaned
+    return cleaned
+
+
+def _require_name(payload):
+    if not isinstance(payload, dict):
+        raise ValueError("body")
+    name = payload.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("name")
+    return name.strip(), _clean_people(payload.get("participants"))
 
 
 @router.post("/groups")
@@ -32,7 +35,8 @@ def _require_name(payload):
 def post_group(payload: dict):
     name, participants = _require_name(payload)
     group_id = insert_group(name, participants)
-    return JSONResponse(status_code=201, content=group_payload(group_id, name, participants))
+    body = group_payload(group_id, name, participants)
+    return JSONResponse(status_code=201, content=body)
 
 
 @router.get("/groups/{group_id}")

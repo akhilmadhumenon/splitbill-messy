@@ -125,11 +125,12 @@ def test_bad_amount_is_400(tmp_path, monkeypatch):
         json={"name": "Trip", "participants": ["Asha", "Dev"]},
     )
     group_id = created.json()["id"]
-    response = client.post(
-        f"/groups/{group_id}/expenses",
-        json={"payer": "Asha", "amount": "nope", "description": "cab"},
-    )
-    assert response.status_code in (400, 422)
+    for amount in ("nope", "10.999", "10.9", "10", "0.00", "-5.00", 10.00):
+        response = client.post(
+            f"/groups/{group_id}/expenses",
+            json={"payer": "Asha", "amount": amount, "description": "cab"},
+        )
+        assert response.status_code in (400, 422), amount
 
 
 def test_obrien_name_is_stored(tmp_path, monkeypatch):
@@ -178,20 +179,6 @@ def test_read_group_and_summary(tmp_path, monkeypatch):
     ).json()["id"]
     quiet = client.get(f"/groups/{settled}/summary").json()["summary"]
     assert quiet == "Quiet is settled"
-
-
-def test_zero_or_negative_amount_rejected(tmp_path, monkeypatch):
-    client = _client(tmp_path, monkeypatch)
-    group_id = client.post(
-        "/groups",
-        json={"name": "Trip", "participants": ["Asha", "Dev"]},
-    ).json()["id"]
-    for amount in ("0.00", "-5.00"):
-        response = client.post(
-            f"/groups/{group_id}/expenses",
-            json={"payer": "Asha", "amount": amount, "description": "x"},
-        )
-        assert response.status_code in (400, 422)
 
 
 def test_unknown_expense_participant_rejected(tmp_path, monkeypatch):
@@ -282,3 +269,39 @@ def test_demo_prints_dinner_settlement(capsys, monkeypatch, tmp_path):
     out = capsys.readouterr().out
     assert "34.00" in out
     assert "33.00" in out
+
+
+def test_invalid_bodies_and_types():
+    from app.exceptions import swallow
+    from app.routes_expenses import _check_expense
+    from app.routes_groups import _require_name
+
+    try:
+        _require_name("nope")
+        assert False
+    except ValueError:
+        pass
+    try:
+        _check_expense("nope", ["Asha"])
+        assert False
+    except ValueError:
+        pass
+    try:
+        _check_expense(
+            {"payer": "Asha", "amount": "10.00", "description": 9},
+            ["Asha"],
+        )
+        assert False
+    except ValueError:
+        pass
+
+    @swallow
+    def boom():
+        raise RuntimeError("x")
+
+    assert boom().status_code == 500
+
+
+def test_missing_summary_is_404(tmp_path, monkeypatch):
+    client = _client(tmp_path, monkeypatch)
+    assert client.get("/groups/999/summary").status_code == 404

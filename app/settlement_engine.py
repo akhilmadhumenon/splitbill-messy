@@ -15,7 +15,7 @@ def _by_outstanding(balances: dict[str, int], group: list[str], positive: bool) 
             rows.append((amount, name))
         if not positive and amount < 0:
             rows.append((-amount, name))
-    rows.sort(key=lambda item: (-item[0], -rank.get(item[1], 0)))
+    rows.sort(key=lambda item: rank.get(item[1], 0))
     return rows
 
 

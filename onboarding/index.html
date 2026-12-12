@@ -171,6 +171,7 @@
         <h2>Fork, then clone the fork.</h2>
         <p><span class="mono">gh repo fork akhilmadhumenon/splitbill-messy --clone</span></p>
         <p>Make a virtualenv and <span class="mono">pip install -r requirements.txt</span> at home. Do that before you walk in.</p>
+        <p>If these words are new, follow <a href="../STARTER.md">STARTER.md</a> first.</p>
       </div>
     </section>
 
@@ -181,11 +182,11 @@
         <div class="two">
           <div class="card">
             <strong>The bill</strong>
-            <p>Dev, Rhea, Asha, in that order. Dev is first, so Dev owes ₹33.34. Rhea owes ₹33.33.</p>
+            <p>Dev, Rhea, Asha, in that order. Dev is first, so Dev owes ₹34.00. Rhea owes ₹33.00.</p>
           </div>
           <div class="card">
             <strong>The starter</strong>
-            <p>Run <span class="mono">python -m app.demo</span>. It will not say ₹33.34. The shallow tests still pass.</p>
+            <p>Run <span class="mono">python -m app.demo</span>. It will not say ₹34.00. The shallow tests still pass.</p>
           </div>
         </div>
       </div>
@@ -194,9 +195,9 @@
     <section class="slide">
       <div class="slide-content">
         <p class="eyebrow">The contract</p>
-        <h2>Paise, not floats.</h2>
+        <h2>Whole rupees, not floats.</h2>
         <ul>
-          <li><span class="mark">—</span> Amounts are rupees, such as <span class="mono">"100.00"</span>. Each leftover ₹0.01 goes to the earlier names.</li>
+          <li><span class="mark">—</span> Amounts are rupees, such as <span class="mono">"100.00"</span>. Each leftover ₹1 goes to the earlier names.</li>
           <li><span class="mark">—</span> A missing group is 404. A bad amount is never a 500.</li>
           <li><span class="mark">—</span> <span class="mono">O'Brien</span> is a real name. Store it.</li>
         </ul>
@@ -234,7 +235,7 @@
           <div class="bar-row"><span>Contract</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span>30</span></div>
           <div class="bar-row"><span>Shape</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span>25</span></div>
         </div>
-        <p class="muted">Coverage at or below 40% scores nothing. 100% line coverage is how you take the last of those 45 points.</p>
+        <p class="muted">Coverage at or below 40% scores nothing. 100% line coverage is how you take the last of those 45 points. Shape is Ruff, mostly long lines, plus functions that run past 45 lines or 8 branches.</p>
       </div>
     </section>
 
@@ -243,7 +244,7 @@
         <p class="eyebrow">Submit</p>
         <h2>Paste the fork URL.</h2>
         <p>Push your public fork. Open <a href="https://baseline-production-3bfd36c9.up.railway.app">the checker</a> and paste the fork link and the city <span class="mono">blr</span>.</p>
-        <p class="muted">The checker clones that fork and scores the default branch. The leaderboard keeps your best score. It does not run a workflow from your branch, and it does not show you the reference solution.</p>
+        <p class="muted">The checker clones that fork and scores the default branch. The leaderboard keeps your latest score. A new check replaces the previous one. It does not run a workflow from your branch, and it does not show you the reference solution.</p>
       </div>
     </section>
 

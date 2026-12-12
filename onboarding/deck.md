@@ -22,15 +22,17 @@ You do not bring an MX Keypad. You do not need a Logitech account.
 
 The starter is public: `akhilmadhumenon/splitbill-messy`.
 
+On Windows, run this in Git Bash. If `python` is not found, use `python3` for the virtualenv line.
+
 ```bash
 gh repo fork akhilmadhumenon/splitbill-messy --clone
 cd splitbill-messy
-python3.11 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Install this at home. The room network is a bad time to discover pip.
+Install this at home. The room network is a bad time to discover pip. If these words are new, follow [STARTER.md](../STARTER.md) first.
 
 ---
 
@@ -38,7 +40,7 @@ Install this at home. The room network is a bad time to discover pip.
 
 Asha paid ₹100.00 for Dev, Rhea, and Asha, in that order.
 
-Dev is first, so Dev owes ₹33.34. Rhea owes ₹33.33.
+Dev is first, so Dev owes ₹34.00. Rhea owes ₹33.00. The leftover ₹1 goes to Dev.
 
 ```bash
 python -m app.demo
@@ -52,7 +54,7 @@ The starter does not say that. `pytest` still passes. Those tests are shallow. T
 
 Amounts are rupees, such as `"100.00"`.
 
-Split the rupees evenly, down to ₹0.01. Each leftover ₹0.01 goes to the next earlier name in the expense.
+Split the bill into whole rupees. Each leftover ₹1 goes to the next earlier name in the expense.
 
 Routes stay thin. A missing group is 404. A bad amount is 400 or 422, never 500. `O'Brien` is a valid name.
 
@@ -87,7 +89,7 @@ Same action. The keypad is there so you can see how little friction the physical
 Out of 100. The starter is under 40. The repairs from this session clear 70. The rest is yours.
 
 - Contract, 30. Hidden checks. The starter fails most of them.
-- Shape, 25. Ruff and complexity. The starter's tangled functions score almost nothing.
+- Shape, 25. Ruff (10) counts style findings in `app/`, mostly lines past 100 characters. Complexity (15) counts functions longer than 45 lines or with more than 8 branches. Four Ruff findings, or two over-budget functions, score 0 for that part.
 - Your tests, 45. Line coverage of `app/` from the tests you write. Coverage at or below 40% scores 0. 100% coverage takes the full 45.
 
 The session gets the settlement right and covers the paths you were shown. The uncovered lines are the research. The checker clones your public fork. It does not run a workflow from your branch.
@@ -100,7 +102,7 @@ Push your fork. It has to be public. The checker scores the default branch.
 
 Open the checker: https://baseline-production-3bfd36c9.up.railway.app
 
-Paste your public fork link and the city (`blr`). The leaderboard ranks each person by their best score.
+Paste your public fork link and the city (`blr`). The leaderboard ranks each person by their latest score. A new check replaces the previous one.
 
 You never get the reference solution. You get a score and a few hints.
 

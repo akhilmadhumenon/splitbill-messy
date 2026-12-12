@@ -8,7 +8,7 @@ body:
       value: |
         Submit on the checker when you can: https://baseline-production-3bfd36c9.up.railway.app
 
-        Paste your public fork link and your city there. The checker scores the default branch. The leaderboard ranks each person by their best score. Use this issue only if that page is down.
+        Paste your public fork link and your city there. The checker scores the default branch. The leaderboard ranks each person by their latest score. A new check replaces the previous one. Use this issue only if that page is down.
   - type: input
     id: fork
     attributes:

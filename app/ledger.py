@@ -1,22 +1,18 @@
 """Post each expense into a journal and net the balances."""
 
+from app.currency_utils import to_cents
+
 
 class _Journal:
     def __init__(self) -> None:
         self.entries: list[tuple[str, int]] = []
         self.rupees: dict[str, int] = {}
-        self.dust: dict[str, int] = {}
 
     def burden(self, name: str) -> int:
-        whole = self.rupees.get(name, 0)
-        leftover = self.dust.get(name, 0)
-        return whole + (leftover + 99) // 100
+        return self.rupees.get(name, 0)
 
     def note_rupee(self, name: str) -> None:
         self.rupees[name] = self.rupees.get(name, 0) + 1
-
-    def note_dust(self, name: str, paise: int) -> None:
-        self.dust[name] = self.dust.get(name, 0) + paise
 
     def post(self, name: str, paise: int) -> None:
         self.entries.append((name, paise))
@@ -28,25 +24,14 @@ class _Journal:
         return {name: paise for name, paise in totals.items() if paise}
 
 
-def _paise(amount: object) -> int:
-    whole, frac = str(amount).split(".")
-    return int(whole) * 100 + int(frac[:2])
-
-
-def _direction(journal: _Journal, participants: list[str]) -> int:
-    loads = [journal.burden(name) for name in participants]
-    if max(loads) != min(loads):
-        return -1
-    return 1
-
-
 def _order(journal: _Journal, participants: list[str]) -> list[int]:
-    direction = _direction(journal, participants)
     loads = [journal.burden(name) for name in participants]
-    return sorted(range(len(participants)), key=lambda index: (loads[index], direction * index))
+    return sorted(range(len(participants)), key=lambda index: (loads[index], index))
 
 
 def _shares(journal: _Journal, total: int, participants: list[str]) -> list[int]:
+    if not participants:
+        raise ValueError("participants")
     rupees, dust = divmod(total, 100)
     base, extra = divmod(rupees, len(participants))
     shares = [base * 100 for _ in participants]
@@ -55,7 +40,6 @@ def _shares(journal: _Journal, total: int, participants: list[str]) -> list[int]
         journal.note_rupee(participants[index])
     if dust:
         shares[0] += dust
-        journal.note_dust(participants[0], dust)
     return shares
 
 
@@ -63,7 +47,7 @@ def net_balances(expenses: list[dict]) -> dict[str, int]:
     journal = _Journal()
     for expense in expenses:
         participants = [str(person) for person in expense["participants"]]
-        total = _paise(expense["amount"])
+        total = to_cents(expense["amount"])
         shares = _shares(journal, total, participants)
         payer = str(expense["payer"])
         journal.post(payer, total)
